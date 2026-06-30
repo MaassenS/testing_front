@@ -1,0 +1,552 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ModuleIcon from "../components/ModuleIcon.astro";
+import { modules, methodology, offices } from "../data/modules";
+---
+
+<Layout lcpImage="/images/hero.webp">
+  <SiteHeader />
+
+  <main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media" aria-hidden="true">
+      <img
+        src="/images/hero.webp"
+        alt=""
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="container hero__content reveal">
+      <h1 class="display" id="hero-title">
+        Sistemas para <span class="text-accent-green">Gestão Pública</span>
+      </h1>
+      <div class="prose hero__prose">
+        <p>
+          Entregamos o software IDEAL para você, desenvolvemos as melhorias que necessita
+          <strong>JUNTO</strong> com você!
+        </p>
+        <p>
+          Implantamos, desenvolvemos, capacitamos, entregamos manutenção e suporte mensal em
+          sistemas de Gestão Pública.
+        </p>
+        <p>
+          <strong
+            >Serviços de consultoria e treinamentos para diversas áreas da administração
+            pública.</strong
+          >
+        </p>
+      </div>
+      <a href="#contato" class="btn btn--primary">Entrar em contato</a>
+    </div>
+  </section>
+
+  <section class="section" id="empresa" aria-labelledby="empresa-title">
+    <h2 class="sr-only" id="empresa-title">Empresa</h2>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-grid__intro reveal">
+          <div class="prose">
+            <p>
+              A Libre Soluções surgiu da visão dos seus fundadores de que a Gestão Pública precisa
+              de empresas com visão tecnológica, ao mesmo tempo comprometida com a administração e
+              o objetivo de utilizar software para entregar melhores serviços para a comunidade.
+              Desta forma, desde 2014 a Libre tem obtido sucesso e conquistando cada vez mais o
+              mercado de trabalho juntamente com os seus colaboradores que são selecionados levando
+              em conta, além das suas habilidades técnicas, o comprometimento com os resultados os
+              quais a empresa se propõe.
+            </p>
+          </div>
+        </div>
+
+        <div class="values-grid reveal">
+          <article class="value-card">
+            <h3 class="title">Missão</h3>
+            <p>Ser referência nacional na entrega de sistemas de gestão pública.</p>
+          </article>
+          <article class="value-card">
+            <h3 class="title">Visão</h3>
+            <p>
+              Gerar tecnologia de ponta e acolher o cliente para gerar resultados acima das
+              expectativas.
+            </p>
+          </article>
+          <article class="value-card">
+            <h3 class="title">Valores</h3>
+            <p>Honestidade, respeito e dedicação.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="beneficios-title">
+    <h2 class="sr-only" id="beneficios-title">Benefícios</h2>
+    <div class="container">
+      <div class="benefits-grid">
+        <article class="benefit-card reveal">
+          <h3 class="title text-accent-blue">Mais tecnologia</h3>
+          <p>
+            Com tecnologia de ponta, seu Município incrementa a arrecadação e a prestação dos
+            serviços para a comunidade.
+          </p>
+        </article>
+        <article class="benefit-card reveal">
+          <h3 class="title text-accent-blue">Mais produtividade</h3>
+          <p>
+            Com um software 100% web e dispondo de aplicativos, a otimização do tempo fica visível.
+          </p>
+        </article>
+        <article class="benefit-card reveal">
+          <h3 class="title text-accent-blue">Melhor tomada de decisões</h3>
+          <p>
+            Com dados confiáveis, a gestão melhora a tomada de decisões e também agiliza a prestação
+            de contas aos órgãos fiscalizadores.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="solucoes" aria-labelledby="solucoes-title">
+    <div class="container">
+      <header class="section__header section__header--center reveal">
+        <h2 class="headline" id="solucoes-title">
+          As melhores soluções para a sua gestão.
+        </h2>
+        <p class="prose" style="margin-inline: auto">
+          Todos os nossos Módulos são integrados e altamente eficazes, atendendo todos os setores
+          da Gestão Pública
+        </p>
+      </header>
+
+      <figure class="solutions-banner reveal">
+        <img
+          src="/images/solutions-banner.webp"
+          alt="Profissional utilizando software de gestão em notebook"
+          width="1400"
+          height="560"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <h3 class="subsection-headline section__header--center reveal">Sistemas Integrados.</h3>
+
+      <div class="modules-grid">
+        {
+          modules.map((mod) => (
+            <article class="module-card reveal" id={mod.id}>
+              <div class="module-card__icon">
+                <ModuleIcon name={mod.icon} />
+              </div>
+              <h4 class="title">{mod.title}</h4>
+              <p>{mod.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--muted completo" aria-labelledby="completo-title">
+    <div class="container completo__inner reveal">
+      <h2 class="headline" id="completo-title">Completo.</h2>
+      <p class="prose">
+        Com a Libre você tem um software de gestão completo e integrado, capaz de atender todas as
+        demandas da gestão pública, que te ajuda a potencializar resultados e agilizar processos.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--surface newsletter-inline" aria-labelledby="newsletter-title">
+    <div class="container newsletter-inline__inner reveal">
+      <h2 class="headline" id="newsletter-title">Receba as nossas novidades!</h2>
+      <form class="newsletter-inline__form" data-form="newsletter" novalidate>
+        <div class="field">
+          <label class="field__label" for="nl-nome">Nome</label>
+          <input class="field__input" type="text" id="nl-nome" name="nome" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label class="field__label" for="nl-email">Email</label>
+          <input
+            class="field__input"
+            type="email"
+            id="nl-email"
+            name="email"
+            required
+            autocomplete="email"
+            aria-describedby="nl-email-error"
+          />
+          <p class="field__error" id="nl-email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="nl-whatsapp">WhatsApp</label>
+          <input
+            class="field__input"
+            type="tel"
+            id="nl-whatsapp"
+            name="whatsapp"
+            required
+            autocomplete="tel"
+            placeholder="(00) 00000-0000"
+            aria-describedby="nl-whatsapp-error"
+          />
+          <p class="field__error" id="nl-whatsapp-error" hidden></p>
+        </div>
+        <button type="submit" class="btn btn--primary">Enviar</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="metodologia" aria-labelledby="metodologia-title">
+    <h2 class="sr-only" id="metodologia-title">Metodologia</h2>
+    <div class="container">
+      <div class="methodology-grid">
+        {
+          methodology.map((item) => (
+            <article class="methodology-card reveal">
+              <h3 class="title">{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contato" aria-labelledby="contato-title">
+    <div class="container contact-grid">
+      <div class="contact-grid__form reveal">
+        <h2 class="headline" id="contato-title">Contato</h2>
+        <form class="contact-form" data-form="contact" novalidate>
+          <div class="field">
+            <label class="field__label" for="ct-nome">Nome</label>
+            <input
+              class="field__input"
+              type="text"
+              id="ct-nome"
+              name="nome"
+              required
+              autocomplete="name"
+              aria-describedby="ct-nome-error"
+            />
+            <p class="field__error" id="ct-nome-error" hidden></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ct-orgao">Órgão / Empresa</label>
+            <input class="field__input" type="text" id="ct-orgao" name="orgao" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="ct-email">E-mail</label>
+            <input
+              class="field__input"
+              type="email"
+              id="ct-email"
+              name="email"
+              required
+              autocomplete="email"
+              aria-describedby="ct-email-error"
+            />
+            <p class="field__error" id="ct-email-error" hidden></p>
+          </div>
+          <div class="contact-form__row">
+            <div class="field">
+              <label class="field__label" for="ct-cidade">Cidade</label>
+              <input class="field__input" type="text" id="ct-cidade" name="cidade" autocomplete="address-level2" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="ct-uf">UF</label>
+              <input class="field__input" type="text" id="ct-uf" name="uf" maxlength="2" autocomplete="address-level1" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ct-mensagem">Mensagem</label>
+            <textarea
+              class="field__textarea"
+              id="ct-mensagem"
+              name="mensagem"
+              required
+              aria-describedby="ct-mensagem-error"
+            ></textarea>
+            <p class="field__error" id="ct-mensagem-error" hidden></p>
+          </div>
+          <button type="submit" class="btn btn--primary">Enviar</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="contact-grid__offices reveal">
+        {
+          offices.map((office) => (
+            <article class="office-card">
+              <h3 class="title text-accent-green">{office.region}</h3>
+              <p>{office.address}</p>
+            </article>
+          ))
+        }
+        <article class="office-card office-card--phone">
+          <h3 class="title">Central de Relacionamento</h3>
+          <p>
+            <a href="tel:+555123142314" class="office-card__phone">(51) 2314-2314</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--muted" id="politica" aria-labelledby="politica-title">
+    <div class="container reveal">
+      <h2 class="headline" id="politica-title">Política de Privacidade</h2>
+      <p class="prose">
+        Os dados enviados pelos formulários deste site são utilizados exclusivamente para contato e
+        relacionamento comercial da Libre Soluções, em conformidade com a legislação vigente.
+      </p>
+    </div>
+  </section>
+  </main>
+
+  <SiteFooter />
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: clamp(520px, 85vh, 720px);
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-section);
+    overflow: hidden;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      oklch(1 0 0 / 0.94) 0%,
+      oklch(1 0 0 / 0.88) 45%,
+      oklch(1 0 0 / 0.55) 100%
+    );
+  }
+
+  .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 38rem;
+  }
+
+  .hero__prose {
+    margin-bottom: var(--space-xl);
+  }
+
+  .about-grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .value-card,
+  .benefit-card,
+  .methodology-card {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--neutral-bg);
+    border: 1px solid var(--border);
+  }
+
+  .value-card p,
+  .benefit-card p,
+  .methodology-card p,
+  .module-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .solutions-banner {
+    margin: 0 0 var(--space-xl);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .solutions-banner img {
+    width: 100%;
+    height: clamp(200px, 32vw, 360px);
+    object-fit: cover;
+  }
+
+  .subsection-headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0 0 var(--space-lg);
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .module-card {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--neutral-bg);
+    border: 1px solid var(--border);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .module-card:hover {
+    border-color: var(--libre-green);
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px);
+  }
+
+  .module-card__icon {
+    color: var(--libre-blue);
+    margin-bottom: var(--space-md);
+  }
+
+  .completo__inner {
+    max-width: 52rem;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .newsletter-inline__inner {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .newsletter-inline__form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+    text-align: left;
+  }
+
+  .newsletter-inline__form .btn {
+    align-self: end;
+  }
+
+  .methodology-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .contact-form__row {
+    display: grid;
+    grid-template-columns: 1fr 100px;
+    gap: var(--space-md);
+  }
+
+  .contact-grid__offices {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .office-card {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .office-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .office-card__phone {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--libre-blue);
+    text-decoration: none;
+  }
+
+  .office-card__phone:hover {
+    color: var(--libre-green);
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__media::after {
+      background: oklch(1 0 0 / 0.9);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .methodology-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    .contact-form__row {
+      grid-template-columns: 1fr;
+    }
+
+    .newsletter-inline__form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script src="../scripts/main.ts"></script>

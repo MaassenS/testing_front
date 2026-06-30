@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-30T12:00:00.000Z",
+  "title": "Design System: Libre Soluções",
+  "extensions": {
+    "colorMeta": {
+      "libre-green": {
+        "role": "primary",
+        "displayName": "Libre Green",
+        "canonical": "oklch(0.68 0.14 162)",
+        "tonalRamp": [
+          "oklch(0.20 0.06 162)",
+          "oklch(0.30 0.09 162)",
+          "oklch(0.40 0.11 162)",
+          "oklch(0.50 0.12 162)",
+          "oklch(0.55 0.13 162)",
+          "oklch(0.62 0.14 162)",
+          "oklch(0.68 0.14 162)",
+          "oklch(0.82 0.10 162)",
+          "oklch(0.92 0.05 162)",
+          "oklch(0.97 0.02 162)"
+        ]
+      },
+      "libre-blue": {
+        "role": "secondary",
+        "displayName": "Libre Blue",
+        "canonical": "oklch(0.45 0.12 245)",
+        "tonalRamp": [
+          "oklch(0.15 0.04 245)",
+          "oklch(0.22 0.06 245)",
+          "oklch(0.30 0.08 245)",
+          "oklch(0.38 0.10 245)",
+          "oklch(0.45 0.12 245)",
+          "oklch(0.52 0.13 245)",
+          "oklch(0.58 0.14 245)",
+          "oklch(0.72 0.10 245)",
+          "oklch(0.85 0.05 245)",
+          "oklch(0.95 0.02 245)"
+        ]
+      },
+      "error": {
+        "role": "semantic",
+        "displayName": "Error",
+        "canonical": "oklch(0.55 0.2 25)",
+        "tonalRamp": [
+          "oklch(0.25 0.12 25)",
+          "oklch(0.35 0.16 25)",
+          "oklch(0.45 0.18 25)",
+          "oklch(0.50 0.19 25)",
+          "oklch(0.55 0.2 25)",
+          "oklch(0.65 0.18 25)",
+          "oklch(0.75 0.14 25)",
+          "oklch(0.85 0.10 25)",
+          "oklch(0.92 0.06 25)",
+          "oklch(0.97 0.03 25)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.22 0.02 245)",
+        "tonalRamp": [
+          "oklch(0.12 0.02 245)",
+          "oklch(0.18 0.02 245)",
+          "oklch(0.22 0.02 245)",
+          "oklch(0.32 0.015 245)",
+          "oklch(0.42 0.015 245)",
+          "oklch(0.48 0.015 245)",
+          "oklch(0.58 0.01 245)",
+          "oklch(0.72 0.01 245)",
+          "oklch(0.88 0.01 245)",
+          "oklch(0.97 0.008 245)"
+        ]
+      },
+      "neutral-bg": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.12 0.02 245)",
+          "oklch(0.18 0.025 245)",
+          "oklch(0.25 0.02 245)",
+          "oklch(0.35 0.015 245)",
+          "oklch(0.55 0.01 245)",
+          "oklch(0.72 0.01 245)",
+          "oklch(0.88 0.01 245)",
+          "oklch(0.94 0.01 245)",
+          "oklch(0.97 0.008 245)",
+          "oklch(1 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headlines only — balance wrap, accent word in green or blue."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles (Sistemas Integrados, Metodologia, Contato)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Institutional copy; max 65–75ch per column."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift-subtle",
+        "value": "0 2px 8px oklch(0.22 0.02 245 / 0.06)",
+        "purpose": "Module card hover only — never at rest."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px oklch(0.68 0.14 162 / 0.35)",
+        "purpose": "Focus-visible on buttons and inputs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Default state transitions — buttons, cards, nav."
+      },
+      {
+        "name": "duration-fast",
+        "value": "200ms",
+        "purpose": "Hover and focus feedback."
+      },
+      {
+        "name": "duration-reveal",
+        "value": "500ms",
+        "purpose": "Section reveal on scroll — disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "contact", "value": "900px" },
+      { "name": "lg", "value": "1024px" }
+    ],
+    "layout": [
+      { "name": "container", "value": "min(1120px, calc(100% - 2rem))" },
+      { "name": "header-height", "value": "72px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main CTA — Entrar em contato, Enviar formulário.",
+      "html": "<button class=\"ds-btn-primary\">Entrar em contato</button>",
+      "css": ".ds-btn-primary { background: var(--libre-green, oklch(0.68 0.14 162)); color: var(--neutral-bg, oklch(1 0 0)); padding: 14px 28px; font-family: 'Albert Sans', system-ui, sans-serif; font-size: 1rem; font-weight: 600; border: none; border-radius: 9999px; cursor: pointer; transition: background 200ms cubic-bezier(0.25, 1, 0.5, 1), transform 200ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-btn-primary:hover { background: oklch(0.55 0.13 162); transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.68 0.14 162 / 0.35); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary actions — outline azul, hover com surface fill.",
+      "html": "<button class=\"ds-btn-secondary\">Help Desk</button>",
+      "css": ".ds-btn-secondary { background: transparent; color: oklch(0.45 0.12 245); padding: 12px 24px; font-family: 'Albert Sans', system-ui, sans-serif; font-size: 1rem; font-weight: 600; border: 1.5px solid oklch(0.45 0.12 245); border-radius: 9999px; cursor: pointer; transition: background 200ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-btn-secondary:hover { background: oklch(0.97 0.008 245); } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.68 0.14 162 / 0.35); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Contact and newsletter form fields with error state.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">E-mail</span><input class=\"ds-input\" type=\"email\" placeholder=\"seu@email.com\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: 'Albert Sans', system-ui, sans-serif; } .ds-field-label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: oklch(0.22 0.02 245); } .ds-input { background: oklch(1 0 0); color: oklch(0.22 0.02 245); padding: 12px 16px; border: 1px solid oklch(0.88 0.01 245); border-radius: 10px; font-size: 1rem; transition: border-color 200ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 200ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-input::placeholder { color: oklch(0.48 0.015 245); } .ds-input:focus-visible { outline: none; border-color: oklch(0.68 0.14 162); box-shadow: 0 0 0 3px oklch(0.68 0.14 162 / 0.35); } .ds-input[aria-invalid=\"true\"] { border-color: oklch(0.55 0.2 25); }"
+    },
+    {
+      "name": "Module Card",
+      "kind": "card",
+      "refersTo": "card-module",
+      "description": "One of 12 integrated system modules — distinct icon per domain.",
+      "html": "<article class=\"ds-module-card\"><svg class=\"ds-module-icon\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M4 7h16M4 12h10M4 17h14\"/></svg><h3 class=\"ds-module-title\">Tributário</h3><p class=\"ds-module-desc\">Controle total das receitas facilitando a fiscalização.</p></article>",
+      "css": ".ds-module-card { background: oklch(1 0 0); color: oklch(0.22 0.02 245); padding: 24px; border-radius: 14px; border: 1px solid oklch(0.88 0.01 245); transition: border-color 200ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 200ms cubic-bezier(0.25, 1, 0.5, 1), transform 200ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-module-card:hover { border-color: oklch(0.68 0.14 162); box-shadow: 0 2px 8px oklch(0.22 0.02 245 / 0.06); transform: translateY(-2px); } .ds-module-icon { color: oklch(0.45 0.12 245); margin-bottom: 16px; } .ds-module-title { font-family: 'Albert Sans', system-ui, sans-serif; font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; } .ds-module-desc { font-family: 'Albert Sans', system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.55; color: oklch(0.48 0.015 245); margin: 0; }"
+    },
+    {
+      "name": "Site Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Sticky header — blur único, scroll spy, CTA inline.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">LIBRE</span><ul class=\"ds-nav-links\"><li><a class=\"ds-nav-link is-active\" href=\"#empresa\">Empresa</a></li><li><a class=\"ds-nav-link\" href=\"#solucoes\">Soluções</a></li><li><a class=\"ds-nav-link\" href=\"#contato\">Contato</a></li></ul><button class=\"ds-nav-cta\">Entrar em contato</button></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 24px; height: 72px; background: oklch(1 0 0 / 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid oklch(0.88 0.01 245); font-family: 'Albert Sans', system-ui, sans-serif; } .ds-nav-logo { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 1.125rem; color: oklch(0.45 0.12 245); } .ds-nav-links { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; } .ds-nav-link { color: oklch(0.22 0.02 245); text-decoration: none; font-size: 0.9375rem; font-weight: 500; padding-bottom: 2px; border-bottom: 2px solid transparent; transition: color 200ms cubic-bezier(0.25, 1, 0.5, 1), border-color 200ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-nav-link:hover, .ds-nav-link.is-active { color: oklch(0.45 0.12 245); border-bottom-color: oklch(0.68 0.14 162); } .ds-nav-cta { background: oklch(0.68 0.14 162); color: oklch(1 0 0); padding: 14px 28px; font-size: 1rem; font-weight: 600; border: none; border-radius: 9999px; cursor: pointer; } .ds-nav-cta:hover { background: oklch(0.55 0.13 162); }"
+    },
+    {
+      "name": "Logo Horizontal Light",
+      "kind": "custom",
+      "refersTo": "logo-light",
+      "description": "Header logo — geometric L mark, LIBRE blue, SOLUÇÕES green.",
+      "html": "<a class=\"ds-logo\" href=\"#\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 40 40\" fill=\"none\"><path d=\"M8 32V8h6v10h12l4 6H14v8H8z\" fill=\"oklch(0.45 0.12 245)\"/><path d=\"M22 18l10-6v4l-6 3.5V28h-4V18z\" fill=\"oklch(0.68 0.14 162)\"/></svg><span class=\"ds-logo-text\"><span class=\"ds-logo-libre\">LIBRE</span><span class=\"ds-logo-solucoes\">SOLUÇÕES</span></span></a>",
+      "css": ".ds-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; } .ds-logo-text { display: flex; flex-direction: column; line-height: 1; } .ds-logo-libre { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; color: oklch(0.45 0.12 245); } .ds-logo-solucoes { font-family: 'Albert Sans', system-ui, sans-serif; font-weight: 600; font-size: 0.625rem; letter-spacing: 0.12em; color: oklch(0.68 0.14 162); margin-top: 3px; }"
+    },
+    {
+      "name": "Logo Horizontal Dark",
+      "kind": "custom",
+      "refersTo": "logo-dark",
+      "description": "Footer — white mark, green SOLUÇÕES on dark-bg.",
+      "html": "<a class=\"ds-logo ds-logo-dark\" href=\"#\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 40 40\" fill=\"none\"><path d=\"M8 32V8h6v10h12l4 6H14v8H8z\" fill=\"oklch(0.95 0.01 245)\"/><path d=\"M22 18l10-6v4l-6 3.5V28h-4V18z\" fill=\"oklch(0.68 0.14 162)\"/></svg><span class=\"ds-logo-text\"><span class=\"ds-logo-libre\">LIBRE</span><span class=\"ds-logo-solucoes\">SOLUÇÕES</span></span></a>",
+      "css": ".ds-logo-dark .ds-logo-libre { color: oklch(0.95 0.01 245); } .ds-logo-dark .ds-logo-solucoes { color: oklch(0.68 0.14 162); }"
+    },
+    {
+      "name": "Value Card",
+      "kind": "card",
+      "refersTo": "card-value",
+      "description": "Missão / Visão / Valores — flat card com borda.",
+      "html": "<article class=\"ds-value-card\"><h3 class=\"ds-value-title\">Missão</h3><p class=\"ds-value-desc\">Ser referência nacional na entrega de sistemas de gestão pública.</p></article>",
+      "css": ".ds-value-card { padding: 24px; border-radius: 14px; background: oklch(1 0 0); border: 1px solid oklch(0.88 0.01 245); } .ds-value-title { font-family: 'Albert Sans', system-ui, sans-serif; font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; color: oklch(0.22 0.02 245); } .ds-value-desc { font-size: 0.9375rem; line-height: 1.55; color: oklch(0.48 0.015 245); margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Praça Digital",
+    "overview": "A Libre opera onde a gestão pública encontra a cidade — salas de reunião de prefeitura sob luz diurna, telas com dados confiáveis, parceria de longo prazo. O visual evolui o site atual sem apagar o reconhecimento: verde institucional, azul de confiança, tipografia nítida, superfícies claras.",
+    "keyCharacteristics": [
+      "Tokens em tokens.css; estilos globais em global.css",
+      "Fundo branco puro em light mode; profundidade por tom de superfície",
+      "Tipografia Bricolage Grotesque + Albert Sans",
+      "Hero com foto + gradiente branco",
+      "Módulos como ecossistema em grid auto-fit",
+      "Logo geométrica com variantes light/dark",
+      "WCAG 2.1 AA"
+    ],
+    "rules": [
+      {
+        "name": "The Partner Green Rule",
+        "body": "O verde aparece onde há ação ou promessa de parceria. Não espalhe verde em 40% da tela.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Cream Rule",
+        "body": "Fundos permanecem branco puro ou cinza-azulado frio. Calor da marca vem do verde, do azul e da tipografia.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Eyebrow Scaffold Rule",
+        "body": "Proibido repetir kickers em small-caps acima de cada bloco.",
+        "section": "typography"
+      },
+      {
+        "name": "The One-Surface Rule",
+        "body": "Cards usam OU borda sólida OU sombra leve no hover — nunca os dois como decoração em repouso.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preservar todo o copy do site atual",
+      "Do usar verde Libre em CTAs e um termo-chave por headline",
+      "Do entregar logo em SVG com variantes light e dark",
+      "Do testar contraste muted ≥4.5:1 e body ≥7:1",
+      "Do respeitar prefers-reduced-motion",
+      "Do usar tokens de tokens.css"
+    ],
+    "donts": [
+      "Don't usar landing SaaS genérica: gradientes decorativos, hero-metric, AI-powered, cards idênticos",
+      "Don't cair no govtech clichê: azul-marinho + dourado, brasões, bandeiras",
+      "Don't reproduzir template WordPress/Elementor óbvio",
+      "Don't usar eyebrows em caixa alta em toda seção, texto gradiente, glassmorphism decorativo",
+      "Don't abandonar o reconhecimento verde/azul da marca Libre"
+    ]
+  }
+}

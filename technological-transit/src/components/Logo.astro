@@ -1,0 +1,113 @@
+---
+type Theme = "light" | "dark";
+type Variant = "geometric" | "rounded" | "stacked";
+
+interface Props {
+  theme?: Theme;
+  variant?: Variant;
+  showText?: boolean;
+  class?: string;
+}
+
+const {
+  theme = "light",
+  variant = "geometric",
+  showText = true,
+  class: className = "",
+} = Astro.props;
+
+const isDark = theme === "dark";
+const primaryColor = isDark ? "var(--dark-ink)" : "var(--libre-blue)";
+const accentColor = "var(--libre-green)";
+const stackedBg = isDark ? "var(--dark-surface)" : "var(--surface)";
+---
+
+<a href="#top" class:list={["logo", `logo--${variant}`, className]} aria-label="Libre Soluções — início">
+  <svg
+    class="logo__mark"
+    width="40"
+    height="40"
+    viewBox="0 0 40 40"
+    fill="none"
+    aria-hidden="true"
+  >
+    {variant === "stacked" ? (
+      <>
+        <rect x="6" y="6" width="28" height="28" rx="6" fill={stackedBg} />
+        <path d="M12 30V10h5v9h10l3 4.5H17v6.5H12z" fill={primaryColor} />
+        <path d="M23 19l9-5.5v3.5l-5.5 3.2V30h-3.5V19z" fill={accentColor} />
+      </>
+    ) : variant === "rounded" ? (
+      <>
+        <path
+          d="M10 32V8h6.5v10.5h11.5l4.5 6.5H16.5V32H10z"
+          fill={primaryColor}
+        />
+        <path
+          d="M24.5 18.5c0-2 1.5-3.5 4-5l6 3.5c-2.5 1.5-4 3.5-4 6v7h-6v-11.5z"
+          fill={accentColor}
+        />
+        <path d="M8 8c2-3 5-4 8-4" stroke={accentColor} stroke-width="2" stroke-linecap="round" />
+      </>
+    ) : (
+      <>
+        <path d="M8 32V8h6v10h12l4 6H14v8H8z" fill={primaryColor} />
+        <path d="M22 18l10-6v4l-6 3.5V28h-4V18z" fill={accentColor} />
+        <path d="M6 10c1.5-2 4-3.5 7-4" stroke={accentColor} stroke-width="1.75" stroke-linecap="round" />
+      </>
+    )}
+  </svg>
+  {showText && (
+    <span class:list={["logo__text", isDark && "logo__text--dark"]}>
+      <span class="logo__libre">LIBRE</span>
+      <span class="logo__solucoes">SOLUÇÕES</span>
+    </span>
+  )}
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .logo--stacked {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .logo__mark {
+    flex-shrink: 0;
+  }
+
+  .logo__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo__libre {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    color: var(--libre-blue);
+  }
+
+  .logo__text--dark .logo__libre {
+    color: var(--dark-ink);
+  }
+
+  .logo__solucoes {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    color: var(--libre-green);
+    margin-top: 3px;
+  }
+</style>

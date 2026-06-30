@@ -1,0 +1,164 @@
+---
+import Logo from "./Logo.astro";
+---
+
+<footer class="site-footer section section--dark">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand reveal">
+      <Logo variant="geometric" theme="dark" />
+      <p class="site-footer__tagline">
+        Sistemas integrados para gestão pública desde 2014.
+      </p>
+    </div>
+
+    <div class="site-footer__col reveal">
+      <h2 class="site-footer__title">Navegação</h2>
+      <ul class="site-footer__list">
+        <li><a href="#empresa">Empresa</a></li>
+        <li><a href="#solucoes">Soluções</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li>
+          <a href="https://libresolucoes.com.br/" target="_blank" rel="noopener noreferrer"
+            >Help Desk</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col reveal">
+      <h2 class="site-footer__title">Central de Relacionamento</h2>
+      <p class="site-footer__phone">
+        <a href="tel:+555123142314">(51) 2314-2314</a>
+      </p>
+    </div>
+
+    <div class="site-footer__col reveal">
+      <h2 class="site-footer__title">Redes Sociais</h2>
+      <ul class="site-footer__list">
+        <li>Libre Soluções</li>
+        <li>@libresolucoes</li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col site-footer__newsletter reveal">
+      <h2 class="site-footer__title">Newsletter</h2>
+      <form class="newsletter-form" data-form="newsletter-footer" novalidate>
+        <div class="field">
+          <label class="field__label" for="newsletter-email">Email</label>
+          <input
+            class="field__input"
+            type="email"
+            id="newsletter-email"
+            name="email"
+            placeholder="seu@email.com"
+            required
+            autocomplete="email"
+            aria-describedby="newsletter-email-error"
+          />
+          <p class="field__error" id="newsletter-email-error" hidden></p>
+        </div>
+        <button type="submit" class="btn btn--primary">Inscrever</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <a href="#politica" class="site-footer__legal">Política de Privacidade</a>
+    <p class="site-footer__copy">
+      Copyright 2026 © Todos os direitos reservados — libresolucoes.com.br
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(4, 1fr);
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .site-footer__tagline {
+    margin: var(--space-md) 0 0;
+    color: var(--dark-muted);
+    max-width: 22ch;
+  }
+
+  .site-footer__title {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin: 0 0 var(--space-md);
+    color: var(--dark-ink);
+  }
+
+  .site-footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-sm);
+    color: var(--dark-muted);
+    font-size: 0.9375rem;
+  }
+
+  .site-footer__list a,
+  .site-footer__phone a {
+    color: var(--dark-ink);
+    text-decoration: none;
+  }
+
+  .site-footer__list a:hover,
+  .site-footer__phone a:hover {
+    color: var(--libre-green);
+  }
+
+  .site-footer__phone {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .newsletter-form {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-top: var(--space-lg);
+    border-top: 1px solid oklch(0.95 0.01 245 / 0.12);
+    font-size: 0.875rem;
+    color: var(--dark-muted);
+  }
+
+  .site-footer__legal {
+    color: var(--dark-muted);
+    text-decoration: none;
+  }
+
+  .site-footer__legal:hover {
+    color: var(--libre-green);
+  }
+
+  .site-footer__copy {
+    margin: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

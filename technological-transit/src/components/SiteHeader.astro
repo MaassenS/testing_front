@@ -1,0 +1,168 @@
+---
+import Logo from "./Logo.astro";
+
+const navItems = [
+  { href: "#empresa", label: "Empresa" },
+  { href: "#solucoes", label: "Soluções" },
+  { href: "#contato", label: "Contato" },
+  { href: "https://libresolucoes.com.br/", label: "Help Desk", external: true },
+];
+---
+
+<header class="site-header" id="top">
+  <div class="container site-header__inner">
+    <Logo variant="geometric" theme="light" />
+
+    <button
+      type="button"
+      class="site-header__toggle"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Abrir menu"
+    >
+      <span class="site-header__toggle-bar" aria-hidden="true"></span>
+      <span class="site-header__toggle-bar" aria-hidden="true"></span>
+      <span class="site-header__toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <nav class="site-header__nav" id="site-nav" aria-label="Principal">
+      <ul class="site-header__list">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="site-header__link"
+                {...(item.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="#contato" class="btn btn--primary site-header__cta">Entrar em contato</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-height);
+    background: oklch(1 0 0 / 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: var(--space-lg);
+  }
+
+  .site-header__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--libre-green);
+    cursor: pointer;
+  }
+
+  .site-header__toggle-bar {
+    display: block;
+    width: 18px;
+    height: 2px;
+    margin-inline: auto;
+    background: var(--neutral-bg);
+    border-radius: 1px;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .site-header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .site-header__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-header__link {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-header__link:hover,
+  .site-header__link.is-active {
+    color: var(--libre-blue);
+    border-bottom-color: var(--libre-green);
+  }
+
+  .site-header__cta {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    .site-header__toggle {
+      display: flex;
+    }
+
+    .site-header__nav {
+      position: fixed;
+      inset: var(--header-height) 0 0 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-lg);
+      padding: var(--space-xl) var(--space-lg);
+      background: var(--dark-surface);
+      transform: translateX(100%);
+      transition: transform var(--duration-reveal) var(--ease-out);
+    }
+
+    .site-header__nav.is-open {
+      transform: none;
+    }
+
+    .site-header__list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-md);
+    }
+
+    .site-header__link {
+      color: var(--dark-ink);
+      font-size: 1.125rem;
+      padding: var(--space-sm) 0;
+    }
+
+    .site-header__cta {
+      width: 100%;
+    }
+  }
+</style>
